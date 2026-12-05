@@ -2,12 +2,8 @@ import random  # модуль для случайных чисел. Для ур�
 
 
 class Character:
-    """
-    Базовый (родительский) класс всех персонажей.
-    """
 
     def __init__(self, name, hp, attack, defense):
-        # __init__ — конструктор, вызывается при создании объекта
         self.name = name          # имя персонажа
         self._hp = hp             # текущее здоровье (одно _ = «внутреннее, не трогать снаружи»)
         self._max_hp = hp         # максимальное HP — нужно для лечения
@@ -34,32 +30,25 @@ class Character:
               f"(HP {target.name}: {target._hp})")
 
     def __str__(self):
-        # __str__ — что печатать, если объект передать в print()
-        # self.__class__.__name__ даёт имя класса: "Orc", "Elf", "Human"
         return f"{self.__class__.__name__} {self.name} [{self._hp}/{self._max_hp} HP]"
 
-    """
-    Наследники переопределяют attack() и take_damage() — это полиморфизм.
-    """
-# ---------- Наследники ----------
+
+# Наследники
 
 class Orc(Character):
-    """Орк — сильный, иногда впадает в ярость (критический удар)."""
 
     def attack(self, target):
         # random.random() даёт число от 0 до 1, значит 0.3 = 30% шанс
         if random.random() < 0.3:
             damage = random.randint(self._attack, self._attack + 10)  # усиленный урон
             dealt = target.take_damage(damage)                        # наносим урон цели
-            print(f"  {self.name} в ЯРОСТИ бьёт {target.name} на {dealt} урона! "
+            print(f"  {self.name} в ярости, бьёт {target.name} на {dealt} урона! "
                   f"(HP {target.name}: {target._hp})")
         else:
-            # super() — вызов метода родителя (обычная атака)
             super().attack(target)
 
 
 class Elf(Character):
-    """Эльф — ловкий, иногда уклоняется от ударов."""
 
     def take_damage(self, damage):
         # Переопределяем получение урона, добавляем шанс уклонения
@@ -71,10 +60,8 @@ class Elf(Character):
 
 
 class Human(Character):
-    """Человек — универсал, раз за бой может вылечиться зельем."""
 
     def __init__(self, name, hp, attack, defense):
-        # super().__init__ — вызываем конструктор родителя, чтобы задать общие поля
         super().__init__(name, hp, attack, defense)
         # Обычный атрибут-флаг: использовано ли зелье. Храним «внутренним» (_).
         self._heal_used = False
@@ -93,10 +80,10 @@ class Human(Character):
                   f"(HP: {self._hp})")
 
 
-# ---------- Симуляция боя ----------
+# Симуляция боя
 
 def battle(a, b):
-    """Бой 1 на 1. Атакующий каждый раунд выбирается случайно. Возвращает победителя."""
+    # Бой 1 на 1. Атакующий каждый раунд выбирается случайно. Возвращает победителя.
     print(f"\n  {a} VS {b}")  # используется __str__
 
     round_num = 0
@@ -133,7 +120,7 @@ def main():
         Human("Ричард", 95, 12, 9)
     ]
 
-    print("=== Участники арены ===")
+    print("--- Участники арены ---")
     for c in characters:
         print(" -", c)  # печатает каждого через __str__
 
@@ -143,7 +130,7 @@ def main():
 
     # Турнир на выбывание: пока не останется один
     while len(characters) > 1:
-        print(f"\n\n========== ТУР {round_num} ==========")
+        print(f"\n\n--- ТУР {round_num} ---")
         next_round = []  # сюда собираем победителей текущего тура
 
         # Идём по парам: 0-1, 2-3, 4-5...
@@ -162,7 +149,7 @@ def main():
         round_num = round_num + 1
 
     # Когда остался один персонаж — это чемпион
-    print(f"\n\nАБСОЛЮТНЫЙ ЧЕМПИОН: {characters[0]}")
+    print(f"\n\nАбсолютный чемпион: {characters[0]}")
 
 
 # Запускаем файл
